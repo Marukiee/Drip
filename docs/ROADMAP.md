@@ -58,6 +58,10 @@ Wensen die nog moeten. Met een ster wat het meeste oplevert.
 
 ## Bediening en uitbreiden
 
+- ★ Volgorde zelf kiezen: in de instellingen een lijst van wat Drip kan tonen (gesprekken, navigatie en andere live-updates,
+  muziek, camera en microfoon, zaklamp, opladen), waar mogelijk per app, die je versleept. Het bovenste wordt het grote
+  eiland, het tweede het bolletje ernaast. Nu ligt de volgorde vast in die rij; navigatie gaat dus al voor muziek.
+  Testen kan op een nieuwe Xperia-emulator (`tools/xperia-corners/make-emulator.sh`, de oude is op 2026-12-05 weggehaald).
 - Een widget van je startscherm in de geopende notch (agenda, weer, notities), zoals Shima dat kan.
 - Een mini-bedieningspaneel bij een lege notch (vegen langs de bovenrand): zaklamp, wifi, bluetooth, draaien, niet storen.
 
