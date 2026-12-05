@@ -60,6 +60,8 @@ internal fun ShowsPage(onBack: () -> Unit) {
         PausedMusicTime(island, edit)
         LocationPermissionRow(island)
 
+        ShownOrderSection(island, edit)
+
         MoreShows(island, edit)
 
         SectionHeader(stringResource(R.string.shows_section_alerts), top = 20.dp)

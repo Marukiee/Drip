@@ -17,8 +17,11 @@ material = "1.13.0"
 material3 = "1.5.0-alpha17"
 junit = "4.13.2"
 shizuku = "13.1.5"
+# Dragging rows into a new order, the same library and version as PixelPlayer.
+reorderable = "3.1.0"
 
 [libraries]
+reorderable = { group = "sh.calvin.reorderable", name = "reorderable", version.ref = "reorderable" }
 # Optional at run time: Shizuku only keeps the island service switched on.
 shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
 shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }

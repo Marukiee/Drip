@@ -146,6 +146,8 @@ data class IslandSettings(
     val showTorch: Boolean = true,
     val showNotifications: Boolean = true,
     val showPrivacy: Boolean = false,
+    /** What comes first when several things go on at once: the first is the island, the next its small drop. */
+    val shownOrder: List<ShownKind> = ShownKind.DEFAULT_ORDER,
     val alertBatteryLow: Boolean = true,
     val alertBatteryFull: Boolean = true,
     val alertBatterySaver: Boolean = true,
@@ -354,6 +356,7 @@ class DripPrefs(private val context: Context) {
             hapticsEnabled = b("haptics", d.hapticsEnabled),
             hapticsStrength = f("haptics_strength", d.hapticsStrength),
             cardStyle = CardStyle.entries.firstOrNull { it.name == s("card_style") } ?: d.cardStyle,
+            shownOrder = ShownKind.parse(s("shown_order")),
             accentSource = AccentSource.entries.firstOrNull { it.name == s("accent_source") } ?: d.accentSource,
             showMusic = b("show_music", d.showMusic),
             showCharging = b("show_charging", d.showCharging),
@@ -460,6 +463,7 @@ class DripPrefs(private val context: Context) {
         b("haptics", v.hapticsEnabled, d.hapticsEnabled)
         f("haptics_strength", v.hapticsStrength, d.hapticsStrength)
         s("card_style", v.cardStyle.name, d.cardStyle.name)
+        s("shown_order", ShownKind.format(v.shownOrder), ShownKind.format(d.shownOrder))
         s("accent_source", v.accentSource.name, d.accentSource.name)
         b("show_music", v.showMusic, d.showMusic)
         b("show_charging", v.showCharging, d.showCharging)

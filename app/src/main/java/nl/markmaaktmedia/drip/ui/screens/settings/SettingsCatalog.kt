@@ -82,6 +82,7 @@ internal object FocusKeys {
     const val ShowTorch = "shows.torch"
     const val ShowNotifications = "shows.notifications"
     const val ShowPrivacy = "shows.privacy"
+    const val ShownOrder = "shows.order"
     const val AlertBatteryLow = "alerts.battery.low"
     const val AlertBatteryFull = "alerts.battery.full"
     const val AlertBatterySaver = "alerts.battery.saver"
@@ -226,6 +227,7 @@ internal object SettingsCatalog {
         row("show_charging", R.string.show_charging, R.string.settings_kw_shows, SettingsCategory.Shows, FocusKeys.ShowCharging, { DripIcons.BatteryCharging }, R.string.show_charging_sub),
         row("show_calls", R.string.show_calls, R.string.settings_kw_shows, SettingsCategory.Shows, FocusKeys.ShowCalls, { DripIcons.Call }, R.string.show_calls_sub),
         row("show_live", R.string.show_live, R.string.settings_kw_shows, SettingsCategory.Shows, FocusKeys.ShowLive, { DripIcons.Timer }, R.string.show_live_sub),
+        row("shown_order", R.string.shown_order, R.string.settings_kw_shows, SettingsCategory.Shows, FocusKeys.ShownOrder, { DripIcons.DragIndicator }, R.string.shown_order_hint),
         row("show_torch", R.string.show_torch, R.string.settings_kw_shows, SettingsCategory.Shows, FocusKeys.ShowTorch, { DripIcons.Flashlight }, R.string.show_torch_sub),
         row("show_notifications", R.string.show_notifications, R.string.settings_kw_notifications, SettingsCategory.Shows, FocusKeys.ShowNotifications, { DripIcons.Notifications }, R.string.show_notifications_sub),
         row("show_privacy", R.string.show_privacy, R.string.settings_kw_shows, SettingsCategory.Shows, FocusKeys.ShowPrivacy, { DripIcons.Mic }, R.string.show_privacy_sub),

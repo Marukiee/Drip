@@ -37,7 +37,7 @@ fun RowIcon(icon: Painter, modifier: Modifier = Modifier, tint: Color = Material
 }
 
 @Composable
-private fun RowText(title: String, subtitle: String?, modifier: Modifier = Modifier, danger: Boolean = false) {
+internal fun RowText(title: String, subtitle: String?, modifier: Modifier = Modifier, danger: Boolean = false) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(title, style = MaterialTheme.typography.titleSmall, color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
         if (subtitle != null) {

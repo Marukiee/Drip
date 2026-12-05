@@ -178,6 +178,8 @@ object DripIcons {
     val Home: Painter @Composable get() = painterResource(R.drawable.sym_home)
     val Apps: Painter @Composable get() = painterResource(R.drawable.sym_apps)
     val Navigation: Painter @Composable get() = painterResource(R.drawable.sym_navigation)
+    /** Two rows of dots: grab here to drag a row somewhere else. */
+    val DragIndicator: Painter @Composable get() = painterResource(R.drawable.sym_drag_indicator)
     val Car: Painter @Composable get() = painterResource(R.drawable.sym_directions_car)
     val Delivery: Painter @Composable get() = painterResource(R.drawable.sym_local_shipping)
     val Hourglass: Painter @Composable get() = painterResource(R.drawable.sym_hourglass_top)

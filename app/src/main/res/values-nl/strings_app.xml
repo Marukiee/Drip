@@ -155,6 +155,23 @@
 
     <!-- Wat het eiland laat zien -->
     <string name="shows_section">Op het eiland</string>
+    <string name="shown_order">Volgorde</string>
+    <string name="shown_order_hint">Bovenaan wordt het eiland, het tweede het bolletje ernaast. Sleep om te verplaatsen.</string>
+    <string name="shown_order_drag">Sleep om te verplaatsen</string>
+    <string name="shown_call">Gesprekken</string>
+    <string name="shown_call_sub">Een gesprek dat overgaat komt altijd eerst</string>
+    <string name="shown_navigation">Navigatie</string>
+    <string name="shown_navigation_sub">De volgende afslag van je route</string>
+    <string name="shown_live">Live-updates</string>
+    <string name="shown_live_sub">Timers, bezorgingen, ritten, downloads</string>
+    <string name="shown_music">Muziek</string>
+    <string name="shown_music_sub">Wat er speelt</string>
+    <string name="shown_privacy">Camera en microfoon</string>
+    <string name="shown_privacy_sub">Welke app ze gebruikt</string>
+    <string name="shown_torch">Zaklamp</string>
+    <string name="shown_torch_sub">Zolang hij aan staat</string>
+    <string name="shown_charging">Opladen</string>
+    <string name="shown_charging_sub">Als opladen op het eiland blijft</string>
     <string name="show_music">Muziek</string>
     <string name="show_music_sub">Wat er speelt, met de knoppen erbij</string>
     <string name="show_charging">Opladen</string>

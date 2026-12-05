@@ -155,6 +155,23 @@
 
     <!-- What the island shows -->
     <string name="shows_section">On the island</string>
+    <string name="shown_order">Order</string>
+    <string name="shown_order_hint">The top one becomes the island, the next its small drop. Drag to move.</string>
+    <string name="shown_order_drag">Drag to move</string>
+    <string name="shown_call">Calls</string>
+    <string name="shown_call_sub">A ringing call always comes first</string>
+    <string name="shown_navigation">Navigation</string>
+    <string name="shown_navigation_sub">The next turn of your route</string>
+    <string name="shown_live">Live updates</string>
+    <string name="shown_live_sub">Timers, deliveries, rides, downloads</string>
+    <string name="shown_music">Music</string>
+    <string name="shown_music_sub">What is playing</string>
+    <string name="shown_privacy">Camera and microphone</string>
+    <string name="shown_privacy_sub">Which app uses them</string>
+    <string name="shown_torch">Torch</string>
+    <string name="shown_torch_sub">While it is on</string>
+    <string name="shown_charging">Charging</string>
+    <string name="shown_charging_sub">When charging stays on the island</string>
     <string name="show_music">Music</string>
     <string name="show_music_sub">What is playing, with its controls</string>
     <string name="show_charging">Charging</string>

@@ -1,5 +1,7 @@
 package nl.markmaaktmedia.drip.island
 
+import nl.markmaaktmedia.drip.data.ShownKind
+
 import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -254,17 +256,21 @@ class IslandController(
         }
         // Who has its own big screen open is already in full view; the time above still counts for it.
         val music = s.music.filter { it.packageName != visibility.playerScreen }
-        val out = mutableListOf<IslandContent>()
-        if (settings.showCalls && s.call != null) out += IslandContent.Call(s.call)
-        if (settings.showLive) withoutRepeats(s.live).take(2).forEach { out += IslandContent.Live(it) }
-        if (settings.showMusic) music.filter { it.playing }.forEach { out += IslandContent.Music(it) }
-        // After the music, so during a song or a video call the camera is the small drop beside it.
-        if (privacy.any) out += IslandContent.Privacy(privacy)
-        if (settings.showTorch && s.torch.on) out += IslandContent.Torch(s.torch)
+        val live = if (settings.showLive) withoutRepeats(s.live).take(2) else emptyList()
         // Held at a limit (Battery Care) the phone is plugged in but not charging: still worth showing, with the limit.
         val plugged = s.battery.charging || (s.battery.limit != null && s.battery.plug != PlugType.NONE)
-        // Plugging in is announced for a moment either way; only when asked does charging stay on the island.
-        if (settings.showCharging && settings.chargingStays && plugged) out += IslandContent.Charging(s.battery)
+        val going = mapOf(
+            ShownKind.CALL to listOfNotNull(s.call?.takeIf { settings.showCalls }?.let { IslandContent.Call(it) }),
+            ShownKind.NAVIGATION to live.filter { it.kind == LiveKind.NAVIGATION }.map { IslandContent.Live(it) },
+            ShownKind.LIVE to live.filter { it.kind != LiveKind.NAVIGATION }.map { IslandContent.Live(it) },
+            ShownKind.MUSIC to if (settings.showMusic) music.filter { it.playing }.map { IslandContent.Music(it) } else emptyList(),
+            ShownKind.PRIVACY to listOfNotNull(privacy.takeIf { it.any }?.let { IslandContent.Privacy(it) }),
+            ShownKind.TORCH to listOfNotNull(s.torch.takeIf { settings.showTorch && it.on }?.let { IslandContent.Torch(it) }),
+            // Plugging in is announced for a moment either way; only when asked does charging stay on the island.
+            ShownKind.CHARGING to listOfNotNull(s.battery.takeIf { settings.showCharging && settings.chargingStays && plugged }?.let { IslandContent.Charging(it) }),
+        )
+        // In the order the person chose; a call that rings comes first whatever the order, it has to be answered.
+        val out = inShownOrder(settings.shownOrder, going, ringing = s.call?.incoming == true).toMutableList()
         if (settings.showMusic) {
             music.filter { p -> !p.playing && playedAt[p.packageName]?.let { now - it < settings.pausedLingerMs } == true }
                 .forEach { out += IslandContent.Music(it) }
